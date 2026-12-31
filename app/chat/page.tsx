@@ -185,6 +185,7 @@ export default function HomePage() {
 
   return (
     <main
+      data-sidebar-expanded={desktopSidebarExpanded}
       className={`chat-workspace relative flex h-[100dvh] overflow-hidden transition-colors duration-300 ${
         theme === "light" ? "bg-white text-gray-900" : "bg-[#0d0d0d] text-gray-100"
       }`}
@@ -192,16 +193,15 @@ export default function HomePage() {
         <>
           <ChatHeader
             onMenuClick={() => setMobileSidebarOpen(true)}
-            sidebarExpanded={desktopSidebarExpanded}
           />
 
           <aside
             aria-label="Chats and projects"
             data-mobile-open={mobileSidebarOpen}
-            className={`fixed top-0 left-0 bottom-0 z-[70] w-[88vw] max-w-[320px] md:w-[300px] border-r pt-4 pb-4 transition-all duration-200 md:translate-x-0 ${
+            className={`chat-sidebar fixed top-0 left-0 bottom-0 z-[70] w-[88vw] max-w-[320px] border-r pt-4 pb-4 transition-all duration-200 md:translate-x-0 ${
               mobileSidebarOpen ? "translate-x-0" : "-translate-x-full"
             } ${
-              desktopSidebarExpanded ? "md:w-[300px] px-3" : "md:w-[64px] px-2"
+              desktopSidebarExpanded ? "px-3" : "px-2"
             } ${
               theme === "light"
                 ? "bg-[#f8f9fb] border-gray-200"
@@ -1244,7 +1244,7 @@ export default function HomePage() {
             </div>
           )}
 
-          <section aria-label="Chat workspace" className={`chat-stage ${isEmpty ? "is-empty" : ""} flex-1 transition-all duration-200 ${desktopSidebarExpanded ? "md:ml-[300px]" : "md:ml-[64px]"}`}>
+          <section aria-label="Chat workspace" className={`chat-stage ${isEmpty ? "is-empty" : ""} flex-1 transition-all duration-200`}>
             <div
               ref={scrollRef}
               className="chat-scroll"
