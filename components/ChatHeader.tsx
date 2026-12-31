@@ -23,11 +23,9 @@ import {
 
 export default function ChatHeader({
   onMenuClick,
-  sidebarExpanded = true,
   playground = false,
 }: {
   onMenuClick?: () => void;
-  sidebarExpanded?: boolean;
   playground?: boolean;
 }) {
   const { resolvedTheme: theme } = useTheme();
@@ -158,7 +156,7 @@ export default function ChatHeader({
     <>
       <header
         className={`chat-header fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-3 md:px-6 py-3 md:py-4 backdrop-blur-md
-          ${playground ? "pg-shared-header" : sidebarExpanded ? "md:left-[300px]" : "md:left-[64px]"}
+          ${playground ? "pg-shared-header" : ""}
           ${theme === "light"
             ? "bg-white/80 border-b border-gray-200"
             : "bg-[#0d0d0d]/80 border-b border-gray-800 text-white"}`}
