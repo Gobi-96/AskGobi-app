@@ -8,7 +8,8 @@
     "start": "next start -p 3000",
     "lint": "next lint",
     "typecheck": "tsc --noEmit --incremental false",
-    "test": "tsc -p tsconfig.test.json && node --test .test-build/tests/*.test.js"
+    "test": "tsc -p tsconfig.test.json && node --test .test-build/tests/*.test.js",
+    "test:browser": "playwright test"
   },
   "dependencies": {
     "@tailwindcss/postcss": "4.3.3",
@@ -27,6 +28,7 @@
     "tailwindcss": "4.3.3"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "@types/react": "19.2.2",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.47",
