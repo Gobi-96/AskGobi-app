@@ -7,3 +7,5 @@ node_modules
 .test-build/
 .next-*/
 *.tsbuildinfo
+test-results/
+playwright-report/
