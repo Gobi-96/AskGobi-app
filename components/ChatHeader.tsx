@@ -23,9 +23,11 @@ import {
 
 export default function ChatHeader({
   onMenuClick,
+  menuExpanded = false,
   playground = false,
 }: {
   onMenuClick?: () => void;
+  menuExpanded?: boolean;
   playground?: boolean;
 }) {
   const { resolvedTheme: theme } = useTheme();
@@ -170,6 +172,8 @@ export default function ChatHeader({
                 theme === "light" ? "text-gray-800" : "text-gray-200"
               }`}
               aria-label="Open chats menu"
+              aria-controls="chat-sidebar"
+              aria-expanded={menuExpanded}
             >
               <Menu size={20} />
             </button>
@@ -191,10 +195,10 @@ export default function ChatHeader({
             <>
               {user?.email ? (
                 <>
-                  <span className={`hidden md:inline text-sm ${theme === "light" ? "text-gray-700" : "text-gray-300"}`}>
+                  <span className={`chat-header-desktop-auth chat-header-auth-email hidden md:inline text-sm ${theme === "light" ? "text-gray-700" : "text-gray-300"}`}>
                     {user.email}
                   </span>
-                  <div ref={mobileAccountMenuRef} className="relative md:hidden">
+                  <div ref={mobileAccountMenuRef} className="chat-header-compact-auth relative md:hidden">
                     <button
                       type="button"
                       onClick={() => setShowMobileAccountMenu((v) => !v)}
@@ -249,7 +253,7 @@ export default function ChatHeader({
                   <button
                     onClick={() => void onSignOut()}
                     disabled={loadingAuth}
-                    className={`hidden md:inline-flex px-3 py-1.5 text-sm rounded-full border transition ${
+                    className={`chat-header-desktop-auth hidden md:inline-flex px-3 py-1.5 text-sm rounded-full border transition ${
                       theme === "light"
                         ? "bg-white border-gray-300 text-gray-800"
                         : "bg-[#161616] border-gray-700 text-gray-200"
@@ -262,7 +266,7 @@ export default function ChatHeader({
                 <>
                   <button
                     onClick={() => openAuth("login")}
-                    className={`md:hidden px-3 h-10 inline-flex items-center justify-center rounded-full border text-sm font-medium ${
+                    className={`chat-header-compact-auth md:hidden px-3 h-10 inline-flex items-center justify-center rounded-full border text-sm font-medium ${
                       theme === "light"
                         ? "bg-white border-gray-300 text-gray-700"
                         : "bg-[#161616] border-gray-700 text-gray-200"
@@ -271,7 +275,7 @@ export default function ChatHeader({
                   >
                     Login
                   </button>
-                  <div className="hidden md:flex items-center gap-2">
+                  <div className="chat-header-desktop-auth hidden md:flex items-center gap-2">
                   <button
                     onClick={() => openAuth("login")}
                     className={`px-4 py-1.5 text-sm rounded-full border transition ${

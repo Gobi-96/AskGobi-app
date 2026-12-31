@@ -87,6 +87,7 @@ export default function HomePage() {
   const [editDraft, setEditDraft] = useState("");
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [desktopSidebarExpanded, setDesktopSidebarExpanded] = useState(false);
+  const [desktopViewport, setDesktopViewport] = useState(false);
   const [onlineMode, setOnlineMode] = useState(false);
   const [search, setSearch] = useState("");
   const [showCreateProjectModal, setShowCreateProjectModal] = useState(false);
@@ -110,10 +111,20 @@ export default function HomePage() {
   const [showSidebarAccountMenu, setShowSidebarAccountMenu] = useState(false);
 
   const scrollRef = useRef<HTMLDivElement>(null);
-  const sidebarContentExpanded = desktopSidebarExpanded || mobileSidebarOpen;
+  const sidebarContentExpanded = desktopViewport ? desktopSidebarExpanded : mobileSidebarOpen;
   const isEmpty = messages.length === 0 && !thinking;
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    const syncViewport = () => {
+      setDesktopViewport(desktop.matches);
+      if (desktop.matches) setMobileSidebarOpen(false);
+    };
+    syncViewport();
+    setMounted(true);
+    desktop.addEventListener("change", syncViewport);
+    return () => desktop.removeEventListener("change", syncViewport);
+  }, []);
   useEffect(() => {
     if (!mobileSidebarOpen) return;
     const onEscape = (event: KeyboardEvent) => {
@@ -193,15 +204,17 @@ export default function HomePage() {
         <>
           <ChatHeader
             onMenuClick={() => setMobileSidebarOpen(true)}
+            menuExpanded={mobileSidebarOpen}
           />
 
           <aside
+            id="chat-sidebar"
             aria-label="Chats and projects"
             data-mobile-open={mobileSidebarOpen}
             className={`chat-sidebar fixed top-0 left-0 bottom-0 z-[70] w-[88vw] max-w-[320px] border-r pt-4 pb-4 transition-all duration-200 md:translate-x-0 ${
               mobileSidebarOpen ? "translate-x-0" : "-translate-x-full"
             } ${
-              desktopSidebarExpanded ? "px-3" : "px-2"
+              sidebarContentExpanded ? "px-3" : "px-2"
             } ${
               theme === "light"
                 ? "bg-[#f8f9fb] border-gray-200"
@@ -221,6 +234,8 @@ export default function HomePage() {
                     }`}
                     title="Collapse sidebar"
                     aria-label="Collapse sidebar"
+                    aria-controls="chat-sidebar"
+                    aria-expanded={true}
                   >
                     ◧
                   </button>
@@ -613,6 +628,8 @@ export default function HomePage() {
                   }`}
                   title="Open sidebar"
                   aria-label="Open sidebar"
+                  aria-controls="chat-sidebar"
+                  aria-expanded={false}
                 >
                   ◨
                 </button>
