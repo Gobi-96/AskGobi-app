@@ -44,7 +44,7 @@
   .chat-workspace { --chat-sidebar-width: 64px; }
   .chat-workspace[data-sidebar-expanded="true"] { --chat-sidebar-width: 300px; }
   .chat-workspace .chat-sidebar { width: var(--chat-sidebar-width); }
-  .chat-workspace .chat-header { left: var(--chat-sidebar-width); transition: left 200ms; }
+  .chat-workspace .chat-header { left: var(--chat-sidebar-width); transition: left 200ms var(--default-transition-timing-function, ease); }
   .chat-workspace .chat-stage { margin-left: var(--chat-sidebar-width); }
 }
 .chat-stage { min-width: 0; display: flex; flex-direction: column; padding-top: 76px; }
